@@ -1,0 +1,104 @@
+... first 14 lines hidden ...
+    15 }
+    16
+    17 h1 {
+    18   margin-bottom: 20px;
+    19   color: #333;
+    20 }
+    21
+    22 .memory-game {
+    23   width: 640px;
+    24   height: 640px;
+    25   display: grid;
+    26   grid-template-columns: repeat(4, 1fr);
+    27   grid-template-rows: repeat(4, 1fr);
+    28   gap: 1rem;
+    29   perspective: 1000px; /* 為了 3D 翻轉效果 */
+    30 }
+    31
+    32 .memory-card {
+    33   width: 100%;
+    34   height: 100%;
+    35   position: relative;
+    36   transform-style: preserve-3d;
+    37   transition: transform 0.6s;
+    38   cursor: pointer;
+    39   border-radius: 10px;
+    40   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    41 }
+    42
+    43 .memory-card:active {
+    44   transform: scale(0.97);
+    45   transition: transform 0.2s;
+    46 }
+    47
+    48 .memory-card.flip {
+    49   transform: rotateY(180deg);
+    50 }
+    51
+    52 .front-face,
+    53 .back-face {
+    54   width: 100%;
+    55   height: 100%;
+    56   position: absolute;
+    57   backface-visibility: hidden; /* 隱藏元素的背面 */
+    58   border-radius: 10px;
+    59   display: flex;
+    60   justify-content: center;
+    61   align-items: center;
+    62   font-size: 4rem;
+    63 }
+    64
+    65 .front-face {
+    66   background: #fff;
+    67   transform: rotateY(180deg); /* 初始時翻轉使其隱藏 */
+    68 }
+    69
+    70 .back-face {
+    71   background: #6a89cc;
+    72   border: 5px solid #fff;
+    73 }
+    74
+    75 #win-message {
+    76   position: fixed;
+    77   top: 0;
+    78   left: 0;
+    79   width: 100%;
+    80   height: 100%;
+    81   background-color: rgba(0, 0, 0, 0.7);
+    82   display: flex;
+    83   flex-direction: column;
+    84   justify-content: center;
+    85   align-items: center;
+    86   color: white;
+    87   text-align: center;
+    88 }
+    89
+    90 #win-message h2 {
+    91   font-size: 3rem;
+    92   margin-bottom: 1rem;
+    93 }
+    94
+    95 #win-message p {
+    96   font-size: 1.5rem;
+    97   margin-bottom: 2rem;
+    98 }
+    99
+   100 #win-message button {
+   101   padding: 1rem 2rem;
+   102   font-size: 1.2rem;
+   103   border-radius: 5px;
+   104   border: none;
+   105   cursor: pointer;
+   106   background-color: #6a89cc;
+   107   color: white;
+   108   transition: background-color 0.3s;
+   109 }
+   110
+   111 #win-message button:hover {
+   112   background-color: #4a69bd;
+   113 }
+   114
+   115 .hidden {
+   116   display: none;
+   117 }
